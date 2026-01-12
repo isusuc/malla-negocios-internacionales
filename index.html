@@ -3,169 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <title>Malla Curricular – Negocios Internacionales</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
-body {
-  font-family: 'Poppins', sans-serif;
-  background: #faf7fb;
-  margin: 0;
-  padding: 20px;
+body{
+  font-family:'Poppins',sans-serif;
+  background:#faf6fb;
+  padding:20px;
 }
 
-h1 {
-  text-align: center;
-  color: #8b5fbf;
+h1{
+  text-align:center;
+  color:#9b6dc7;
+  margin-bottom:30px;
 }
 
-.malla {
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 15px;
+.malla{
+  display:grid;
+  grid-template-columns:repeat(9,1fr);
+  gap:16px;
 }
 
-.semestre {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 10px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+.semestre{
+  background:white;
+  border-radius:18px;
+  padding:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.05);
 }
 
-.semestre h2 {
-  text-align: center;
-  font-size: 14px;
-  color: #b084cc;
-  margin-bottom: 10px;
+.semestre h2{
+  text-align:center;
+  font-size:14px;
+  color:#b48bd6;
+  margin-bottom:10px;
 }
 
-.materia {
-  background: #f1eaff;
-  border-radius: 12px;
-  padding: 8px;
-  margin-bottom: 8px;
-  cursor: pointer;
-  font-size: 12px;
-  transition: all 0.2s ease;
-  position: relative;
+.materia{
+  background:#f1e9ff;
+  border-radius:12px;
+  padding:8px;
+  margin-bottom:8px;
+  font-size:12px;
+  cursor:pointer;
+  position:relative;
+  transition:.2s;
 }
 
-.materia:hover {
-  transform: scale(1.03);
+.materia:hover{ transform:scale(1.03); }
+
+.materia.aprobada{
+  background:#d6f5e6;
+  color:#4a7c67;
+  text-decoration:line-through;
 }
 
-.materia.aprobada {
-  background: #d6f5e6;
-  text-decoration: line-through;
-  color: #4f8f6f;
+.materia.bloqueada{
+  background:#f3f3f3;
+  color:#aaa;
+  cursor:not-allowed;
 }
 
-.materia.bloqueada {
-  background: #f5f5f5;
-  color: #aaa;
-  cursor: not-allowed;
+.materia.bloqueada::after{
+  content:"🔒";
+  position:absolute;
+  right:8px;
+  top:6px;
 }
 
-.materia.bloqueada::after {
-  content: "🔒";
-  position: absolute;
-  top: 6px;
-  right: 8px;
-}
-
-.materia.bloqueada:hover::before {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: 110%;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #8b5fbf;
-  color: white;
-  padding: 6px 8px;
-  border-radius: 8px;
-  font-size: 11px;
-  white-space: nowrap;
+.materia.bloqueada:hover::before{
+  content:attr(data-tooltip);
+  position:absolute;
+  bottom:110%;
+  left:50%;
+  transform:translateX(-50%);
+  background:#9b6dc7;
+  color:white;
+  padding:6px 8px;
+  border-radius:8px;
+  font-size:11px;
+  white-space:nowrap;
 }
 </style>
 </head>
 
 <body>
-<h1>🌸 Malla Curricular – Negocios Internacionales</h1>
 
+<h1>🌸 Malla Curricular – Negocios Internacionales</h1>
 <div class="malla" id="malla"></div>
 
 <script>
 const materias = [
-  {id:'mat1', nombre:'Matemáticas I', sem:1, req:[]},
-  {id:'eco', nombre:'Economía', sem:1, req:[]},
-  {id:'neg', nombre:'Negocios Internacionales', sem:1, req:[]},
-  {id:'busq', nombre:'Búsqueda de información', sem:1, req:[]},
+/* SEMESTRE 1 */
+{id:'induccion',n:'Inducción',s:1,req:[]},
+{id:'bienestar',n:'Bienestar Universitario',s:1,req:[]},
+{id:'taller_salud',n:'Taller de Salud',s:1,req:[]},
+{id:'mat1',n:'Matemáticas I',s:1,req:[]},
+{id:'eco',n:'Economía',s:1,req:[]},
+{id:'neg',n:'Negocios Internacionales',s:1,req:[]},
+{id:'proy0',n:'Proyecto 0: Aprendizaje activo',s:1,req:[]},
+{id:'busqueda',n:'Búsqueda de información',s:1,req:[]},
+{id:'admin',n:'Administración y Estrategia',s:1,req:[]},
+{id:'pens_comp',n:'Pensamiento Computacional (NFI)',s:1,req:[]},
 
-  {id:'mat2', nombre:'Matemáticas II', sem:2, req:['mat1']},
-  {id:'merc', nombre:'Mercadeo Internacional', sem:2, req:['neg']},
-  {id:'gestinfo', nombre:'Gestión de la información', sem:2, req:['busq']},
+/* SEMESTRE 2 */
+{id:'mat2',n:'Matemáticas II',s:2,req:['mat1']},
+{id:'info_fin',n:'Información financiera y de costos',s:2,req:[]},
+{id:'merc',n:'Mercadeo Internacional',s:2,req:['neg']},
+{id:'com_inter',n:'Comunicación intercultural',s:2,req:[]},
+{id:'proy1',n:'Proyecto 1: Laboratorio de culturas',s:2,req:['com_inter']},
+{id:'gest_info',n:'Gestión de la información',s:2,req:['busqueda']},
+{id:'ciudadania',n:'Ciudadanía y democracia (NFI)',s:2,req:[]},
+{id:'nfi2',n:'NFI',s:2,req:[]},
 
-  {id:'ecoCI', nombre:'Economía del Comercio Internacional', sem:3, req:['eco']},
-  {id:'fin', nombre:'Fundamentos de Finanzas', sem:3, req:['fininfo']},
-  {id:'penshist', nombre:'Pensamiento Histórico de los Negocios', sem:3, req:['neg']},
+/* SEMESTRE 3 */
+{id:'eco_ci',n:'Economía del Comercio Internacional',s:3,req:['eco']},
+{id:'fund_fin',n:'Fundamentos de Finanzas',s:3,req:['info_fin']},
+{id:'pens_hist',n:'Pensamiento Histórico de los Negocios',s:3,req:['neg']},
+{id:'derecho_ci',n:'Derecho del Comercio Internacional',s:3,req:[]},
+{id:'present',n:'Presentaciones Efectivas',s:3,req:[]},
+{id:'proy2',n:'Proyecto 2: Selección de Mercados',s:3,req:['merc']},
+{id:'nfi3',n:'NFI',s:3,req:[]},
 
-  {id:'dist1', nombre:'Distribución Física Internacional I', sem:4, req:['ecoCI']},
-  {id:'geo', nombre:'Análisis Geopolítico', sem:4, req:['penshist']},
-  {id:'est', nombre:'Estadística Aplicada', sem:4, req:['mat2']},
+/* SEMESTRE 4 */
+{id:'dist1',n:'Distribución Física Internacional I',s:4,req:[]},
+{id:'geo',n:'Análisis Geopolítico',s:4,req:['pens_hist']},
+{id:'com_escr',n:'Comunicación Escrita',s:4,req:[]},
+{id:'proy3',n:'Proyecto 3: Integración Económica',s:4,req:['derecho_ci']},
+{id:'estad',n:'Estadística Aplicada',s:4,req:['mat2']},
+{id:'form_proy',n:'Formulación y Evaluación de Proyectos',s:4,req:['info_fin']},
+{id:'nfi4',n:'NFI',s:4,req:[]},
 
-  {id:'finint', nombre:'Finanzas Internacionales', sem:5, req:['fin']},
-  {id:'prog', nombre:'Programación para los negocios', sem:5, req:['est']},
+/* SEMESTRE 5 */
+{id:'fin_int',n:'Finanzas Internacionales',s:5,req:['fund_fin']},
+{id:'ger_com',n:'Gerencia Comercial Internacional',s:5,req:[]},
+{id:'est_int',n:'Introducción a Estudios Internacionales',s:5,req:['pens_hist','geo']},
+{id:'leg1',n:'Legislación de Comercio Exterior I',s:5,req:[]},
+{id:'prog',n:'Programación para los negocios',s:5,req:['estad','com_escr']},
+{id:'proy4',n:'Proyecto 4: Organizaciones Intergubernamentales',s:5,req:['proy3','est_int']},
+{id:'nfi5',n:'NFI',s:5,req:[]},
 
-  {id:'analit', nombre:'Analítica de Negocios', sem:6, req:['est','prog']},
-  {id:'cadena', nombre:'Cadena de Suministro Global I', sem:6, req:['dist1']},
+/* SEMESTRE 6 */
+{id:'analit',n:'Analítica de Negocios',s:6,req:['estad','prog']},
+{id:'gest_inter',n:'Gestión Intercultural',s:6,req:[]},
+{id:'estrat',n:'Estrategia Internacional',s:6,req:[]},
+{id:'cadena1',n:'Cadena de Suministro Global I',s:6,req:['dist1']},
+{id:'proto',n:'Protocolo Empresarial',s:6,req:[]},
+{id:'proy5',n:'Proyecto 5: Cadenas de Suministro',s:6,req:['leg1','dist1']},
 
-  {id:'negcontr', nombre:'Negociación de Contratos Internacionales', sem:7, req:['geo']},
-  {id:'proy6', nombre:'Proyecto 6: Internacionalización', sem:7, req:['finint']},
+/* SEMESTRE 7 */
+{id:'neg_con',n:'Negociación de Contratos Internacionales',s:7,req:['proy3']},
+{id:'lab_multi',n:'Laboratorio Multilingüe',s:7,req:['gest_inter']},
+{id:'proy6',n:'Proyecto 6: Plan de Internacionalización',s:7,req:['estrat']},
+{id:'compet',n:'Competencias Evaluativas',s:7,req:[]},
+{id:'prepract',n:'Pre-Práctica',s:7,req:[]},
 
-  {id:'practica', nombre:'Práctica Profesional', sem:8, req:['proy6','cadena']},
+/* SEMESTRE 8 */
+{id:'practica',n:'Período de Práctica',s:8,req:['prepract','proy6','leg1','cadena1']},
 
-  {id:'negint', nombre:'Negociación Internacional', sem:9, req:['negcontr','practica']}
+/* SEMESTRE 9 */
+{id:'neg_int',n:'Negociación Internacional',s:9,req:['neg_con','practica']},
+{id:'ger_int',n:'Gerencia Internacional',s:9,req:['proy6','practica']},
+{id:'proy_ea',n:'Proyecto EA',s:9,req:['practica']},
+{id:'seminario',n:'Seminario Internacional',s:9,req:['practica']}
 ];
 
 const estado = JSON.parse(localStorage.getItem('estadoMaterias')) || {};
 
-function crearMalla() {
-  const cont = document.getElementById('malla');
-  cont.innerHTML = '';
-
-  for(let s=1; s<=9; s++){
-    const col = document.createElement('div');
-    col.className = 'semestre';
-    col.innerHTML = `<h2>Semestre ${s}</h2>`;
-
-    materias.filter(m=>m.sem===s).forEach(m=>{
-      const div = document.createElement('div');
-      div.className = 'materia';
-      div.textContent = m.nombre;
-
-      const aprobada = estado[m.id];
-      const faltantes = m.req.filter(r=>!estado[r]);
-
-      if(aprobada) div.classList.add('aprobada');
-      if(faltantes.length>0 && !aprobada){
-        div.classList.add('bloqueada');
-        div.dataset.tooltip = 'Falta aprobar: ' + faltantes.join(', ');
+function render(){
+  const malla=document.getElementById('malla');
+  malla.innerHTML='';
+  for(let s=1;s<=9;s++){
+    const col=document.createElement('div');
+    col.className='semestre';
+    col.innerHTML=`<h2>Semestre ${s}</h2>`;
+    materias.filter(m=>m.s===s).forEach(m=>{
+      const d=document.createElement('div');
+      d.className='materia';
+      d.textContent=m.n;
+      const faltan=m.req.filter(r=>!estado[r]);
+      if(estado[m.id]) d.classList.add('aprobada');
+      if(faltan.length && !estado[m.id]){
+        d.classList.add('bloqueada');
+        d.dataset.tooltip='Falta aprobar: '+faltan.join(', ');
       }
-
-      div.onclick = ()=>{
-        if(div.classList.contains('bloqueada')) return;
-        estado[m.id] = !estado[m.id];
-        localStorage.setItem('estadoMaterias', JSON.stringify(estado));
-        crearMalla();
-      };
-
-      col.appendChild(div);
+      d.onclick=()=>{
+        if(d.classList.contains('bloqueada')) return;
+        estado[m.id]=!estado[m.id];
+        localStorage.setItem('estadoMaterias',JSON.stringify(estado));
+        render();
+      }
+      col.appendChild(d);
     });
-
-    cont.appendChild(col);
+    malla.appendChild(col);
   }
 }
-
-crearMalla();
+render();
 </script>
+
 </body>
 </html>
