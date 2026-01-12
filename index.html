@@ -65,10 +65,11 @@ h1{
 }
 
 .materia.bloqueada::after{
-  content:"🔒";
+  content:"Bloqueada";
   position:absolute;
-  right:8px;
+  right:6px;
   top:6px;
+  font-size:9px;
 }
 
 .materia.bloqueada:hover::before{
@@ -89,7 +90,7 @@ h1{
 
 <body>
 
-<h1>🌸 Malla Curricular – Negocios Internacionales</h1>
+<h1>Malla Curricular – Negocios Internacionales</h1>
 <div class="malla" id="malla"></div>
 
 <script>
@@ -108,7 +109,7 @@ const materias = [
 
 /* SEMESTRE 2 */
 {id:'mat2',n:'Matemáticas II',s:2,req:['mat1']},
-{id:'info_fin',n:'Información financiera y de costos',s:2,req:[]},
+{id:'info_fin',n:'Información financiera y de costos para la toma de decisiones',s:2,req:[]},
 {id:'merc',n:'Mercadeo Internacional',s:2,req:['neg']},
 {id:'com_inter',n:'Comunicación intercultural',s:2,req:[]},
 {id:'proy1',n:'Proyecto 1: Laboratorio de culturas',s:2,req:['com_inter']},
@@ -122,23 +123,23 @@ const materias = [
 {id:'pens_hist',n:'Pensamiento Histórico de los Negocios',s:3,req:['neg']},
 {id:'derecho_ci',n:'Derecho del Comercio Internacional',s:3,req:[]},
 {id:'present',n:'Presentaciones Efectivas',s:3,req:[]},
-{id:'proy2',n:'Proyecto 2: Selección de Mercados',s:3,req:['merc']},
+{id:'proy2',n:'Proyecto 2: Selección de Mercados Internacionales',s:3,req:['merc']},
 {id:'nfi3',n:'NFI',s:3,req:[]},
 
 /* SEMESTRE 4 */
-{id:'dist1',n:'Distribución Física Internacional I',s:4,req:[]},
+{id:'dist1',n:'Gestión de la Distribución Física Internacional I',s:4,req:[]},
 {id:'geo',n:'Análisis Geopolítico',s:4,req:['pens_hist']},
 {id:'com_escr',n:'Comunicación Escrita',s:4,req:[]},
-{id:'proy3',n:'Proyecto 3: Integración Económica',s:4,req:['derecho_ci']},
-{id:'estad',n:'Estadística Aplicada',s:4,req:['mat2']},
+{id:'proy3',n:'Proyecto 3: Integración Económica y Acceso a Mercados',s:4,req:['derecho_ci']},
+{id:'estad',n:'Estadística Aplicada a los Negocios',s:4,req:['mat2']},
 {id:'form_proy',n:'Formulación y Evaluación de Proyectos',s:4,req:['info_fin']},
 {id:'nfi4',n:'NFI',s:4,req:[]},
 
 /* SEMESTRE 5 */
 {id:'fin_int',n:'Finanzas Internacionales',s:5,req:['fund_fin']},
 {id:'ger_com',n:'Gerencia Comercial Internacional',s:5,req:[]},
-{id:'est_int',n:'Introducción a Estudios Internacionales',s:5,req:['pens_hist','geo']},
-{id:'leg1',n:'Legislación de Comercio Exterior I',s:5,req:[]},
+{id:'est_int',n:'Introducción a estudios internacionales',s:5,req:['pens_hist','geo']},
+{id:'leg1',n:'Legislación de comercio exterior I',s:5,req:[]},
 {id:'prog',n:'Programación para los negocios',s:5,req:['estad','com_escr']},
 {id:'proy4',n:'Proyecto 4: Organizaciones Intergubernamentales',s:5,req:['proy3','est_int']},
 {id:'nfi5',n:'NFI',s:5,req:[]},
@@ -147,19 +148,19 @@ const materias = [
 {id:'analit',n:'Analítica de Negocios',s:6,req:['estad','prog']},
 {id:'gest_inter',n:'Gestión Intercultural',s:6,req:[]},
 {id:'estrat',n:'Estrategia Internacional',s:6,req:[]},
-{id:'cadena1',n:'Cadena de Suministro Global I',s:6,req:['dist1']},
+{id:'cadena1',n:'Gestión de la Cadena de Suministro Global I',s:6,req:['dist1']},
 {id:'proto',n:'Protocolo Empresarial',s:6,req:[]},
-{id:'proy5',n:'Proyecto 5: Cadenas de Suministro',s:6,req:['leg1','dist1']},
+{id:'proy5',n:'Proyecto 5: Cadenas de Suministro Globales',s:6,req:['leg1','dist1']},
 
 /* SEMESTRE 7 */
 {id:'neg_con',n:'Negociación de Contratos Internacionales',s:7,req:['proy3']},
 {id:'lab_multi',n:'Laboratorio Multilingüe',s:7,req:['gest_inter']},
 {id:'proy6',n:'Proyecto 6: Plan de Internacionalización',s:7,req:['estrat']},
 {id:'compet',n:'Competencias Evaluativas',s:7,req:[]},
-{id:'prepract',n:'Pre-Práctica',s:7,req:[]},
+{id:'prepract',n:'Pre-Práctica Negocios Internacionales',s:7,req:[]},
 
 /* SEMESTRE 8 */
-{id:'practica',n:'Período de Práctica',s:8,req:['prepract','proy6','leg1','cadena1']},
+{id:'practica',n:'Período de práctica',s:8,req:['prepract','proy6','leg1','cadena1']},
 
 /* SEMESTRE 9 */
 {id:'neg_int',n:'Negociación Internacional',s:9,req:['neg_con','practica']},
@@ -203,3 +204,4 @@ render();
 
 </body>
 </html>
+
